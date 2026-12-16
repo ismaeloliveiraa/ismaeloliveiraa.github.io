@@ -176,7 +176,7 @@ def main():
     }
     target.write_text(json.dumps(run, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Criado: {target}")
-    print("Proximo: uv run python scripts/build.py  (e abra _site/index.html)")
+    print("Proximo: uv run python scripts/build.py  (gera o site em site/; preview: uv run mkdocs serve)")
 
 
 if __name__ == "__main__":

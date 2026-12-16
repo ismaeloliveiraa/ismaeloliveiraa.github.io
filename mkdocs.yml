@@ -1,0 +1,54 @@
+site_name: Ismael Oliveira
+site_url: https://ismaeloliveiraa.github.io/
+site_description: >-
+  Site pessoal — benchmarks de LLMs locais (llama.cpp, Polystrata), notas e projetos.
+repo_url: https://github.com/ismaeloliveiraa/ismaeloliveiraa.github.io
+repo_name: github.com/ismaeloliveiraa/ismaeloliveiraa.github.io
+
+theme:
+  name: material
+  language: pt-BR
+  features:
+    - navigation.tabs
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: Modo escuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Modo claro
+
+markdown_extensions:
+  - tables
+  - attr_list
+  - md_in_html
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+
+plugins:
+  - search:
+      lang: pt
+
+nav:
+  - Início: index.md
+  - Benchmarks: benchmarks/index.md
+  - Sobre: sobre.md
+
+# As paginas individuais de cada run sao geradas em docs/benchmarks/runs/
+# por scripts/build_benchmarks.py e acessadas pela tabela em benchmarks/index.md.
+not_in_nav: |
+  /benchmarks/runs/*.md

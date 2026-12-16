@@ -1,4 +1,6 @@
-_site/
+site/
+docs/benchmarks/index.md
+docs/benchmarks/runs/
 __pycache__/
 *.py[cod]
 .venv/

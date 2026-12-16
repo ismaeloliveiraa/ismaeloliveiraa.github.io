@@ -1,4 +1,4 @@
-name: Publicar benchmarks no GitHub Pages
+name: Publicar site no GitHub Pages
 
 on:
   push:
@@ -23,11 +23,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v4
-      - name: Gerar o site (_site/)
+      - name: Gerar o site (paginas de benchmark + MkDocs em site/)
         run: uv run python scripts/build.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: site
       - id: deploy
         uses: actions/deploy-pages@v4

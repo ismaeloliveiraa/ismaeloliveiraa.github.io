@@ -1,25 +1,33 @@
-# ismaeloliveiraa.github.io — Benchmarks de LLMs locais
+# ismaeloliveiraa.github.io — site pessoal + benchmarks de LLMs locais
 
-Site pessoal (GitHub Pages) para registrar os benchmarks que eu faço com
-LLMs locais usando **llama.cpp** e **Polystrata**.
+Site pessoal (GitHub Pages, [MkDocs Material](https://squidfunk.github.io/mkdocs-material/))
+para registrar os benchmarks que eu faço com LLMs locais usando
+**llama.cpp** e **Polystrata** — e o que mais eu quiser publicar por aqui
+(notas, projetos, textos).
 
-A fonte de verdade é um JSON por benchmark em `data/runs/`. Um script Python
-(rodando com [uv](https://docs.astral.sh/uv/), só com a biblioteca padrão —
-nada para instalar além do uv) transforma esses JSONs no site em `_site/`,
-que o GitHub Actions publica automaticamente a cada push.
+A fonte de verdade dos benchmarks é um JSON por run em `data/runs/`. Um
+script Python gera as páginas Markdown desses runs em `docs/benchmarks/`
+e o MkDocs monta o site (tema, busca, navegação), que o GitHub Actions
+publica automaticamente a cada push.
 
 ## Estrutura
 
 ```
 .
-├── data/runs/                  # 1 JSON por benchmark (a fonte de verdade)
+├── data/runs/                    # 1 JSON por benchmark (a fonte de verdade)
+├── docs/                         # conteudo do site (MkDocs)
+│   ├── index.md                  # pagina inicial
+│   ├── sobre.md                  # "sobre mim" (editar!)
+│   └── benchmarks/               # GERADO por build_benchmarks.py (nao versionado)
 ├── scripts/
-│   ├── new_benchmark.py        # wizard interativo p/ criar um run
-│   └── build.py                # gera _site/ (index + pagina por run)
-├── .github/workflows/pages.yml # build + deploy no GitHub Pages (uv)
-├── pyproject.toml              # projeto uv (sem dependencias extras)
-├── .python-version             # 3.12
-└── uv.lock                     # lockfile gerado pelo uv (commitar!)
+│   ├── new_benchmark.py          # wizard interativo p/ criar um run (JSON)
+│   ├── build_benchmarks.py       # data/runs/*.json -> docs/benchmarks/*.md
+│   └── build.py                  # build_benchmarks.py + `mkdocs build` -> site/
+├── mkdocs.yml                    # config do site/tema/navegacao
+├── .github/workflows/pages.yml   # build + deploy no GitHub Pages (uv)
+├── pyproject.toml                # projeto uv (mkdocs-material)
+├── .python-version               # 3.12
+└── uv.lock                       # lockfile gerado pelo uv (commitar!)
 ```
 
 > O arquivo `data/runs/2026-12-16-exemplo-*.json` é fictício, só para
@@ -44,13 +52,14 @@ que o GitHub Actions publica automaticamente a cada push.
 3. Gere e confira o site localmente:
 
    ```powershell
-   uv sync                              # cria .venv na 1ª vez
-   uv run python scripts/build.py       # gera _site/
-   uv run python -m http.server --directory _site 8000
-   # abra http://localhost:8000
+   uv sync                              # cria .venv na 1ª vez (instala o MkDocs)
+   uv run python scripts/build.py       # gera docs/benchmarks/*.md e site/
+   uv run mkdocs serve                  # preview com reload em http://127.0.0.1:8000
    ```
 
-   (Também dá para só abrir `_site/index.html` no navegador.)
+   Observação: rode o `build.py` antes do `mkdocs serve` sempre que
+   adicionar/editar um JSON — é ele que (re)gera as páginas em
+   `docs/benchmarks/` a partir de `data/runs/`.
 4. Commite e envie — o site atualiza sozinho via GitHub Actions:
 
    ```powershell
@@ -75,7 +84,7 @@ Obrigatórios: `id`, `date`, `title`, `model.name`, `runtime.name`.
 | `metrics.generation_tokens_per_sec` | `42.5` | tok/s de geração (a métrica principal) |
 | `metrics.prompt_tokens_per_sec` | `310` | tok/s de processamento do prompt |
 | `metrics.ttft_ms` | `850` | tempo até o 1º token |
-| `metrics.vram_used_mb` / `ram_used_mb` | `visit` | consumo de memória |
+| `metrics.vram_used_mb` / `ram_used_mb` | `6500` (MB) | consumo de memória |
 | `quality.score_1_to_5` / `verdict` / `notes` | `4` · `bom` | avaliação subjetiva da resposta |
 | `raw` | `{...}` | saída bruta do llama.cpp/Polystrata, livre |
 
@@ -89,7 +98,7 @@ Dicas:
   exibidas na página do run) ou em `raw`. Se você me mostrar uma saída real
   do Polystrata, eu adapto um importador para gerar o JSON automaticamente.
 - Sempre rode com **temperatura 0** e o mesmo prompt ao comparar modelos;
-  anote `repetitions` e use a mediana/ média entre elas.
+  anote `repetitions` e use a mediana/média entre elas.
 
 ## Publicar no GitHub Pages (uma única vez)
 
@@ -99,31 +108,42 @@ Dicas:
 3. Envie o código:
 
    ```powershell
-   git init -b main
-   git add .
-   git commit -m "Estrutura inicial de benchmarks (Python + uv)"
    git remote add origin https://github.com/ismaeloliveiraa/ismaeloliveiraa.github.io.git
    git push -u origin main
    ```
 
-4. Espere o workflow “Publicar benchmarks no GitHub Pages” terminar
+4. Espere o workflow “Publicar site no GitHub Pages” terminar
    (aba **Actions**) e acesse `https://ismaeloliveiraa.github.io`.
 
 A partir daí, todo `git push` na `main` reconstrói e publica o site.
+Em repo público, o GitHub Actions (runner Linux) é gratuito — nosso build
+leva <1 min por push.
 
 ## Uso do uv neste repo
 
 - `uv sync` — cria/atualiza `.venv` e respeita o `uv.lock` (commitado).
-- `uv run python scripts/build.py` — roda qualquer script no ambiente do projeto.
+- `uv run python scripts/build.py` — gera as páginas de benchmark + site completo.
+- `uv run mkdocs serve` — preview local com reload (rode o build antes).
 - `uv run python scripts/new_benchmark.py --model "Qwen3 8B" ...` — modo
   não-interativo (útil para plugar uma saída automática dos seus testes;
   `uv run python scripts/new_benchmark.py --help` lista todas as flags).
-- Sem dependências de terceiros por enquanto (só biblioteca padrão). Se um
-  dia precisarmos de gráficos etc.: `uv add <pacote>` e fim.
+- Dependência principal: `mkdocs-material` (via `uv add mkdocs-material`).
+  Outros pacotes (ex.: `matplotlib` p/ gráficos): `uv add <pacote>` e fim.
+
+## Por que MkDocs (e não Jekyll/Hugo)?
+
+- **Jekyll** é o padrão nativo do GitHub Pages (sem Actions), mas é Ruby —
+  ambiente local chato no Windows e build lento conforme o site cresce.
+- **Hugo** é o mais rápido (binário Go único), mas usa templates Go e não
+  conversa com o fluxo Python/uv deste repo.
+- **MkDocs + Material** é Python (roda com `uv run`), tem tema/busca/nav
+  prontos e escala bem pra um site pessoal com seções além dos benchmarks.
+  O custo é 1 etapa extra no build (o Actions roda antes de publicar) —
+  grátis em repo público.
 
 ## Próximos passos (quando houver runs de verdade)
 
 - Importador automático da saída (JSON/texto) do llama.cpp e do Polystrata.
 - Página de comparação entre modelos/quantizações (gráfico de tok/s × VRAM).
-- Migrar para MkDocs/Material (também Python) se quiser busca/tema prontos —
-  os JSONs em `data/runs/` continuam sendo a fonte, nada se perde.
+- Seção de notas/textos em `docs/` (basta criar o `.md` e adicionar à
+  navegação no `mkdocs.yml`).

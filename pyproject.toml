@@ -1,12 +1,15 @@
 [project]
 name = "ismaeloliveiraa-github-io"
 version = "0.1.0"
-description = "Registro de benchmarks de LLMs locais (llama.cpp, Polystrata) publicado no GitHub Pages"
+description = "Site pessoal (MkDocs Material) com registro de benchmarks de LLMs locais (llama.cpp, Polystrata)"
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "mkdocs-material>=9.8.2",
+]
 
-# Projeto sem pacote instalavel: o uv so gerencia o ambiente virtual.
-# Os scripts em scripts/ usam apenas a biblioteca padrao do Python.
+# Projeto sem pacote instalavel: o uv so gerencia o ambiente virtual
+# (MkDocs Material + dependencias). Os scripts em scripts/ sao executados
+# com `uv run python scripts/...`.
 [tool.uv]
 package = false
