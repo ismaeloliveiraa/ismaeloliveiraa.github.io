@@ -1,0 +1,12 @@
+[project]
+name = "ismaeloliveiraa-github-io"
+version = "0.1.0"
+description = "Registro de benchmarks de LLMs locais (llama.cpp, Polystrata) publicado no GitHub Pages"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+# Projeto sem pacote instalavel: o uv so gerencia o ambiente virtual.
+# Os scripts em scripts/ usam apenas a biblioteca padrao do Python.
+[tool.uv]
+package = false

@@ -1,0 +1,51 @@
+{
+  "id": "2026-12-16-exemplo-modelo-q4_k_m-llama-cpp",
+  "date": "2026-12-16",
+  "title": "EXEMPLO — apague este arquivo ou substitua pelos seus dados",
+  "model": {
+    "name": "Modelo de exemplo (substituir)",
+    "params_b": 8.0,
+    "quantization": "Q4_K_M",
+    "context_length": 8192,
+    "file": "modelo-exemplo-q4_k_m.gguf",
+    "source": "https://huggingface.co/exemplo"
+  },
+  "runtime": {
+    "name": "llama.cpp",
+    "version": "",
+    "backend": "CUDA",
+    "command": "llama-cli -m modelo-exemplo-q4_k_m.gguf -c 8192 -ngl 99"
+  },
+  "hardware": {
+    "gpu": "Sua GPU (ex.: RTX 4070)",
+    "vram_gb": 12,
+    "cpu": "Seu CPU",
+    "ram_gb": 32,
+    "os": "Windows 11",
+    "driver": ""
+  },
+  "eval": {
+    "dataset_or_prompt": "Prompt/descreva o teste usado (ex.: 10 perguntas de código)",
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "repetitions": 3,
+    "notes": ""
+  },
+  "metrics": {
+    "generation_tokens_per_sec": null,
+    "prompt_tokens_per_sec": null,
+    "ttft_ms": null,
+    "latency_ms": null,
+    "total_time_s": null,
+    "output_tokens": null,
+    "vram_used_mb": null,
+    "ram_used_mb": null
+  },
+  "quality": {
+    "score_1_to_5": null,
+    "verdict": "Exemplo fictício: preencha com a sua avaliação (ruim / ok / bom / excelente).",
+    "notes": ""
+  },
+  "raw": {},
+  "links": {}
+}
