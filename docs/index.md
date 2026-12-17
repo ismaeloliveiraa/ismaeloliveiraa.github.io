@@ -11,6 +11,10 @@ desempenho, consumo de VRAM e qualidade das respostas por modelo/quantização.
 
 ## Sobre
 
-Um pouco sobre mim e o que mais eu registro por aqui.
+Profissional de planejamento operacional com atuação em análise de dados,
+automação de processos e desenvolvimento de soluções em Python. Transformo
+atividades manuais em ferramentas mais eficientes, com foco em confiabilidade e
+organização. Tenho interesse em inteligência artificial, programação e
+integração de sistemas aplicados a problemas reais.
 
-→ [Sobre](sobre.md)
+→ [Sobre mim](sobre.md)
