@@ -42,10 +42,14 @@ markdown_extensions:
 plugins:
   - search:
       lang: pt
+  - blog:
+      blog_dir: blog
+      post_url_format: "{date}/{slug}"
 
 nav:
   - Início: index.md
   - Benchmarks: benchmarks/index.md
+  - Blog: blog/index.md
   - Sobre: sobre.md
 
 # As paginas individuais de cada run sao geradas em docs/benchmarks/runs/

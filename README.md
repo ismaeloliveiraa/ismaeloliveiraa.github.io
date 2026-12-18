@@ -18,6 +18,10 @@ publica automaticamente a cada push.
 ├── docs/                         # conteudo do site (MkDocs)
 │   ├── index.md                  # pagina inicial
 │   ├── sobre.md                  # "sobre mim" (editar!)
+│   ├── blog/                     # blog (plugin blog do Material)
+│   │   ├── index.md              # entrada do blog
+│   │   ├── .authors.yml          # autores dos posts
+│   │   └── posts/                # 1 .md por post
 │   └── benchmarks/               # GERADO por build_benchmarks.py (nao versionado)
 ├── scripts/
 │   ├── new_benchmark.py          # wizard interativo p/ criar um run (JSON)
@@ -100,6 +104,39 @@ Dicas:
 - Sempre rode com **temperatura 0** e o mesmo prompt ao comparar modelos;
   anote `repetitions` e use a mediana/média entre elas.
 
+## Blog (notas e textos)
+
+O plugin `blog` do MkDocs Material está ativado (`mkdocs.yml`, aba **Blog**).
+Para escrever um post, crie `docs/blog/posts/AAAA-MM-DD-slug.md`:
+
+```markdown
+---
+date: 2026-12-20
+authors:
+  - ismael
+categories:
+  - Notas
+slug: meu-post
+draft: true
+---
+
+# Título do post
+
+Primeiro parágrafo (vira o resumo na listagem).
+
+<!-- more -->
+
+Resto do texto...
+```
+
+- `date` é obrigatório; `slug` define a URL (`/blog/AAAA/MM/DD/meu-post/`).
+- `draft: true` deixa o post **fora do site publicado** e visível só no
+  `uv run mkdocs serve` — bom para rascunhar. Para publicar, apague a linha
+  (ou ponha `draft: false`).
+- O plugin gera sozinho a listagem do blog, o arquivo por ano e as páginas
+  de categoria. O autor `ismael` está em `docs/blog/.authors.yml`.
+- Há um post de exemplo em rascunho: `docs/blog/posts/2026-12-18-primeiro-post.md`.
+
 ## Publicar no GitHub Pages (uma única vez)
 
 1. Crie no GitHub o repositório **vazio** `ismaeloliveiraa.github.io`
@@ -145,5 +182,4 @@ leva <1 min por push.
 
 - Importador automático da saída (JSON/texto) do llama.cpp e do Polystrata.
 - Página de comparação entre modelos/quantizações (gráfico de tok/s × VRAM).
-- Seção de notas/textos em `docs/` (basta criar o `.md` e adicionar à
-  navegação no `mkdocs.yml`).
+- Escrever os textos do blog a partir do modelo em `docs/blog/posts/`.

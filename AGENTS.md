@@ -49,6 +49,15 @@ Também é válido criar/editar o JSON à mão copiando o formato do exemplo.
 - `quality`: `score_1_to_5`, `verdict`, `notes` (avaliação subjetiva do dono).
 - `raw`: saída bruta fiel do llama.cpp/Polystrata, em JSON livre. Para o Polystrata (formato não assumido aqui), guarde o bruto em `raw` e/ou chaves extras em `metrics` — não “traduza” chutando significado.
 
+## Blog (notas e textos)
+
+- Plugin `blog` do Material ativo (`mkdocs.yml`), entrada em `docs/blog/index.md` e posts em `docs/blog/posts/AAAA-MM-DD-<slug>.md`.
+- Front matter do post: `date` (obrigatório), `authors: [ismael]` (definido em `docs/blog/.authors.yml`), `categories`, `slug` e `draft` (opcional).
+- `draft: true` mantém o post **fora do build publicado** e visível apenas no `mkdocs serve` (o plugin mostra rascunhos em modo `serve`). Para publicar, remover a linha ou `draft: false`.
+- O plugin gera listagem, arquivo por ano e páginas de categoria automaticamente — não crie essas páginas à mão.
+- `docs/blog/posts/2026-12-18-primeiro-post.md` é um **modelo em rascunho**; pode ser editado/apagado.
+- Posts são conteúdo autoral do dono: **não invente opiniões, experiências ou fatos** para preencher um texto. Se o usuário pedir pra redigir um post, mostre o texto para validação antes de publicar.
+
 ## Build, preview e publicação
 
 ```powershell
@@ -92,6 +101,7 @@ uv run mkdocs serve                  # preview com reload (rode o build antes!)
 2. Se foi postagem de benchmark: nenhum número inventado (ver acima).
 3. `git status --short` — só arquivos-fonte; nada de `site/`, `.venv/` ou
    `docs/benchmarks/index.md`/`runs/` no staged.
-4. Commit + push só quando o usuário pedir publicação (ou a tarefa for
+4. Conteúdo novo (post, Sobre, etc.): **mostre o conteúdo/diff ao usuário e aguarde a validação antes de commitar/publicar**.
+5. Commit + push só quando o usuário pedir publicação (ou a tarefa for
    explicitamente publicar). Depois do push, confira o run no Actions
    (`gh run list` / `gh run watch <id>`) e, se der, o site no ar.
